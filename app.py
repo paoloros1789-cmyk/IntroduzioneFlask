@@ -9,7 +9,7 @@ CORS(app)
 db = DatabaseWrapper(
     host="mysql-395f4408-paolo-7f38.k.aivencloud.com",
     user="avnadmin",
-    password="AVNS_q2PC-Z-47SwR883g71F",
+    password="",
     database="defaultdb",
     port= 27665 
 )
