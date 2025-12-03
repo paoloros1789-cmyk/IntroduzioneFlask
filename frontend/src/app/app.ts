@@ -1,6 +1,7 @@
-import { Component, signal } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { FlaskService } from './services/flask-service';
+import { SpesaService } from './services/spesa-service';
 
 @Component({
   selector: 'app-root',
@@ -8,17 +9,27 @@ import { FlaskService } from './services/flask-service';
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
-export class App {
+export class App implements OnInit {
 
-  // Signal che contiene il profilo
-  profilo = signal<any>({});  
+lista = signal<any[]>([]);
+nuovoElemento = signal('');
 
-  constructor(private flaskService: FlaskService) {}
+  constructor(private spesa: SpesaService) {}
 
-  ngOnInit(): void {
-    this.flaskService.getProfilo().subscribe((dati) => {
-      this.profilo.set(dati);   // aggiorna il signal
-      console.log("Dati arrivati:", this.profilo());
+  ngOnInit() {
+this.caricaLista();
+}
+  caricaLista() {
+  this.spesa.getLista().subscribe((dati: any) => {
+    this.lista.set(dati);
+});
+}
+  aggiungi() {
+    const val = this.nuovoElemento().trim();
+    if (!val) return;
+this.spesa.aggiungiElemento(val).subscribe(() => {
+  this.nuovoElemento.set('');
+  this.caricaLista();
     });
   }
 }
